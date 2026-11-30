@@ -1,0 +1,155 @@
+### TEST 1 - Register Customer
+
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "fullName": "Test Customer",
+  "email": "test2@example.com",
+  "phone": "05551234567"
+}
+
+
+### TEST 2 - Register Vehicle
+
+POST http://localhost:8080/api/customers/1/vehicles
+Content-Type: application/json
+
+{
+  "plateNumber": "34ABC123",
+  "brand": "Toyota",
+  "model": "Corolla",
+  "productionYear": 2022
+}
+
+
+### TEST 3 - List Customer Vehicles
+
+GET http://localhost:8080/api/customers/1/vehicles
+
+### TEST 4 - Create Appointment
+
+POST http://localhost:8080/api/appointments
+Content-Type: application/json
+
+{
+  "customerId": 1,
+  "vehicleId": 1,
+  "appointmentDate": "2026-12-15",
+  "items": [
+    {
+      "description": "Oil filter replacement",
+      "partId": 101,
+      "quantity": 2
+    },
+    {
+      "description": "Air filter replacement",
+      "partId": 102,
+      "quantity": 1
+    }
+  ]
+}
+
+### TEST 5 - Get Appointment Details
+
+GET http://localhost:8080/api/appointments/1
+
+### TEST 6 - Insufficient Stock
+
+POST http://localhost:8080/api/appointments
+Content-Type: application/json
+
+{
+  "customerId": 1,
+  "vehicleId": 1,
+  "appointmentDate": "2026-12-15",
+  "items": [
+    {
+      "description": "Oil filter replacement",
+      "partId": 101,
+      "quantity": 100
+    }
+  ]
+}
+
+### TEST 7 - Unknown Part ID
+
+POST http://localhost:8080/api/appointments
+Content-Type: application/json
+
+{
+  "customerId": 1,
+  "vehicleId": 1,
+  "appointmentDate": "2026-12-15",
+  "items": [
+    {
+      "description": "Unknown part",
+      "partId": 99999,
+      "quantity": 1
+    }
+  ]
+}
+
+### TEST 8 - Service Unavailable
+
+POST http://localhost:8080/api/appointments
+Content-Type: application/json
+
+{
+  "customerId": 1,
+  "vehicleId": 1,
+  "appointmentDate": "2026-12-15",
+  "items": [
+    {
+      "description": "Oil filter replacement",
+      "partId": 101,
+      "quantity": 1
+    }
+  ]
+}
+### TEST 9 - Invalid Request
+# Restart PartsInventoryApplication before running.
+# Expected: 400 Bad Request
+
+POST http://localhost:8080/api/appointments
+Content-Type: application/json
+
+{
+  "customerId": 1,
+  "vehicleId": 1,
+  "appointmentDate": "2026-12-15",
+  "items": [
+    {
+      "description": "Oil filter replacement",
+      "partId": 101,
+      "quantity": -2
+    }
+  ]
+}
+
+
+### TEST 10 - Appointments By Customer
+# JPQL Query A
+# Expected: 200 OK
+
+GET http://localhost:8080/api/customers/1/appointments
+
+
+### TEST 11 - Appointments By Vehicle
+# Named Query B
+# Expected: 200 OK
+
+GET http://localhost:8080/api/vehicles/1/appointments
+
+
+### TEST 12 - Total Appointment Value
+# Named Query C
+# Expected: 200 OK
+
+GET http://localhost:8080/api/customers/1/appointments/total
+
+
+
+
+
+
